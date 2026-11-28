@@ -1,0 +1,23 @@
+{
+  "name": "collabcanvas",
+  "version": "2.0.0",
+  "private": true,
+  "description": "CollabCanvas - project boards with a built-in whiteboard, feedback and follows.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning index.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning index.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.4",
+    "helmet": "^8.3.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.5",
+    "stripe": "^23.2.0"
+  }
+}

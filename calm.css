@@ -1,0 +1,74 @@
+/* CollabCanvas calm layer: smoother motion and less visual noise. Loaded after app.css / app2.css / mobile.css. */
+
+/* ---- one easing + duration for every interaction ---- */
+:root{--calm:cubic-bezier(.22,.7,.2,1)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav,64px) + 12px)}
+a,button,.btn,.chip,.tag-row,.pill,input,select,textarea,summary,.dr-link,.card-media,.card-media img{
+  transition:background-color .18s var(--calm),border-color .18s var(--calm),color .18s var(--calm),box-shadow .22s var(--calm),transform .22s var(--calm),opacity .2s var(--calm)}
+.btn:active,.chip:active,.icon-btn:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+::selection{background:var(--accent-soft,#a334491f)}
+
+/* ---- calmer cards: image first, actions only when wanted ---- */
+.card{animation-duration:.4s;animation-delay:calc(var(--i,0)*28ms)}
+.card-media{border-color:transparent;box-shadow:0 1px 2px #0000000d}
+.card:hover .card-media{transform:translateY(-2px);box-shadow:0 14px 30px -16px #0000004d}
+.card:hover .card-media img{transform:scale(1.02)}
+.card-body{padding-top:10px}
+.card-body h3{font-size:14.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .by{opacity:.85;font-size:12.5px}
+.card .stats{opacity:.6;font-size:12px;gap:10px}
+.card:hover .stats,.card:focus-within .stats{opacity:.9}
+/* one tidy row of actions, top-right, desktop shows them on hover only */
+.card-follow,.card-like,.card-repost{top:10px;width:34px;height:34px;box-shadow:0 2px 10px #0000002e;border:0}
+.card-follow{right:10px}.card-like{right:52px}.card-repost{right:94px}
+.card-like,.card-repost{opacity:0;transform:translateY(-4px) scale(.96);pointer-events:none}
+.card:hover .card-like,.card:focus-within .card-like,.card-like.on,
+.card:hover .card-repost,.card:focus-within .card-repost{opacity:1;transform:none;pointer-events:auto}
+.card-qv{top:auto;bottom:10px;left:10px}
+.card-badges{left:auto;right:10px;bottom:10px}
+@media(hover:none){
+  .card-like{opacity:1;transform:none;pointer-events:auto}
+  .card-repost,.card-qv{display:none}      /* touch: keep follow + like only */
+  .card .stats{opacity:.75}
+}
+
+/* ---- less clutter on pages ---- */
+.page-head{margin-bottom:18px}
+.page-head p{color:var(--muted);max-width:56ch}
+.panel,.plan,.feature{box-shadow:none}
+.panel{border-color:var(--line)}
+hr{border:0;border-top:1px solid var(--line);opacity:.7}
+.muted.small,.small.muted{opacity:.9}
+.nav{backdrop-filter:saturate(1.4) blur(14px);border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.menu{border-radius:16px;box-shadow:0 18px 40px -18px #00000066;animation:menuIn .18s var(--calm) both}
+@keyframes menuIn{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.modal{animation-duration:.28s}
+
+/* ---- tag picker: grouped, collapsed, searchable ---- */
+.tp-list{overflow:auto;margin-top:12px;padding-right:4px;overscroll-behavior:contain;scrollbar-width:thin}
+.tp-chosen{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tp-chosen .chip{height:30px;font-size:12.5px;padding:0 8px 0 12px;gap:6px}
+.tp-chosen .chip svg{width:13px;height:13px}
+.tag-group{margin-bottom:14px}
+.tag-group h4{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;position:sticky;top:0;background:var(--surface);padding:4px 0;z-index:1}
+.tag-group h4 span{font-weight:500;letter-spacing:0;text-transform:none;opacity:.7}
+.tp-toggle{margin-top:8px;font-size:12.5px;font-weight:600;color:var(--accent-2,var(--accent));padding:6px 4px;border-radius:8px}
+.tp-toggle:hover{color:var(--accent)}
+.tp-more{margin:12px auto 4px;display:flex}
+.tp-count{font-size:12px;color:var(--muted);margin:2px 0 8px}
+.tp-empty{padding:18px 0}
+.tp .input{height:44px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.menu{animation:none}}
+
+/* inbox bell */
+.bell-btn{position:relative;display:inline-grid;place-items:center}
+.bell-badge{position:absolute;top:2px;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--accent);color:var(--on-accent,#fff);font-size:10.5px;font-weight:700;display:grid;place-items:center;line-height:1;pointer-events:none}
+.bell-badge[hidden]{display:none}
+
+/* Nav: never clip or squeeze anything. Links keep their full width; extra room is saved by dropping link icons and narrowing search. */
+.nav-right>*{flex:none}
+.nav-links{flex:none}
+@media(min-width:761px) and (max-width:1700px){.nav-links a svg{display:none}.nav-links a{padding-inline:10px}.nav-search kbd{display:none}.nav-search{width:170px}.nav-search:focus-within{width:210px}}
+@media(min-width:761px) and (max-width:1250px){.nav-search{width:130px}.nav-search:focus-within{width:180px}.nav .brand span{display:none}}

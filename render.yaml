@@ -1,0 +1,63 @@
+# Render Blueprint: one web service + a persistent disk (SQLite database + uploaded images).
+# A persistent disk needs a paid instance type (Starter or higher) and limits you to ONE instance.
+services:
+  - type: web
+    name: collabcanvas
+    runtime: node
+    plan: starter
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: collabcanvas-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_VERSION
+        value: "22.14.0"
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: SITE_URL            # e.g. https://collabcanvas.onrender.com (or your custom domain)
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: ROBLOX_CLIENT_ID
+        sync: false
+      - key: ROBLOX_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: ADMIN_ROBLOX_IDS
+        sync: false
+      - key: BOT_API_KEY         # shared secret with the Discord bot; copy this into the bot's env too
+        generateValue: true
+      - key: TOKEN_ENCRYPTION_KEY   # optional: encrypts stored Discord tokens at rest
+        generateValue: true
+      - key: ADMIN_DISCORD_IDS   # comma-separated numeric Discord user IDs allowed to moderate
+        sync: false
+      - key: STRIPE_SECRET_KEY   # one-time payments for ads and donations
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: AD_WEBHOOK          # Discord webhook for Double ads
+        sync: false
+      - key: PAYMENTS_WEBHOOK_1  # Discord webhook(s) that log every payment, donation and ad removal
+        sync: false
+      - key: PAYMENTS_WEBHOOK_2
+        sync: false
+      - key: AD_CODES            # optional: CODE=percentOff,CODE2=percentOff
+        sync: false
+      - key: APPLICATIONS_WEBHOOK_1   # Discord webhooks for the applications channel (two, used alternately)
+        sync: false
+      - key: APPLICATIONS_WEBHOOK_2
+        sync: false
